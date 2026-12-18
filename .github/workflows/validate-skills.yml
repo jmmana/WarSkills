@@ -16,27 +16,24 @@ jobs:
 
       - name: Syntax check (bash -n)
         run: |
-          for f in scripts/*.sh skills/*/scripts/*.sh; do
+          for f in scripts/*.sh skills/*/scripts/*.sh tests/skills/*.sh; do
             [ -f "$f" ] && bash -n "$f"
           done
 
       - name: ShellCheck
-        run: shellcheck scripts/*.sh skills/*/scripts/*.sh
+        run: shellcheck scripts/*.sh skills/*/scripts/*.sh tests/skills/*.sh
 
       - name: Validate skills
         run: scripts/validate-all.sh
 
-      - name: classify-task.sh smoke tests
-        run: |
-          c=skills/war-token-optimizer/scripts/classify-task.sh
-          check() {
-            out=$("$c" "$1" | awk '{print $1; exit}')
-            [ "$out" = "$2" ] || { echo "FAIL: '$1' -> $out (expected $2)"; exit 1; }
-          }
-          check "Fix the typo in README" haiku
-          check "Find where the session token is created" haiku
-          check "Add pagination to the users endpoint with tests" sonnet
-          check "Design the plugin architecture and compare the trade-offs" opus
+      - name: Skill smoke tests
+        run: bash scripts/test-skills.sh
+
+      - name: Public-readiness self-check
+        run: bash skills/war-public-ready/scripts/scan-public.sh .
+
+      - name: README check
+        run: bash skills/war-readme/scripts/check-readme.sh README.md
 
       - name: Install all skills
         run: |
