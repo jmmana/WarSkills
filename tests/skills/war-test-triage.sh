@@ -38,7 +38,7 @@ grep -q 'src/qux.ts:1: no-test:' "$tmp/e" || fail "no-test message"
 
 # affected-tests: git mode.
 git init -q
-git config user.email test@example.invalid; git config user.name test
+git config user.email test@example.invalid; git config user.name test # public-ready: allow (fake test identity)
 git add . && git commit -q -m init
 echo "// change" >> src/foo.ts
 [[ "$(bash "$affected")" == "src/foo.test.ts" ]] || fail "git mode should map the changed file"

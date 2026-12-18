@@ -103,7 +103,7 @@ rc=0; bash "$script" --strict "$tmp/do-stuff.ts" >/dev/null 2>&1 || rc=$?
 # Git mode: only changed lines and new files are checked.
 repo="$tmp/repo"; mkdir "$repo"
 git -C "$repo" init -q
-git -C "$repo" config user.email test@example.invalid
+git -C "$repo" config user.email test@example.invalid # public-ready: allow (fake test identity)
 git -C "$repo" config user.name test
 printf '%s\n' 'export const btn = 1;' > "$repo/legacy-file.ts"
 git -C "$repo" add . && git -C "$repo" commit -q -m init
