@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="140" viewBox="0 0 480 140" role="img" aria-label="WarSkills">
+  <title>WarSkills</title>
+  <rect x="10" y="20" width="100" height="100" rx="22" fill="#6d5ae6"/>
+  <path d="M35 48 L50 92 L60 66 L70 92 L85 48" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="128" y="86" font-family="Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#8b7bff">War<tspan fill="#9a9aa8">Skills</tspan></text>
+  <text x="130" y="110" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#9a9aa8">Agent Skills for Claude Code</text>
+</svg>
