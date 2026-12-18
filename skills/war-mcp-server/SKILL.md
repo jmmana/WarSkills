@@ -43,6 +43,20 @@ Build MCP servers that are safe by default: small surface, strict inputs, bounde
 - [ ] Inspector run recorded
 - [ ] `server.json` valid, package published
 
+## Common mistakes
+
+- Printing debug output to stdout in a stdio server, which corrupts the protocol stream.
+- Returning a protocol error for a business failure instead of `isError: true`.
+- One giant tool with a free-form `command` or `query` argument; split it into narrow tools.
+- Echoing environment variables, headers or connection strings in errors.
+- Unbounded lists: no `limit`, no maximum, no truncation note.
+- Enabling write tools in the same switch as read tools.
+- Vague descriptions; the model picks tools from that text alone.
+
+## Error result shape
+
+A failing tool returns a normal result: `isError` set to true and one short text item such as "limit must be at most 100". Keep stack traces and paths in stderr logs only.
+
 ## Go deeper
 
 - [references/safe-defaults.md](references/safe-defaults.md)

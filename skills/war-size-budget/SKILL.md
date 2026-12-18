@@ -55,6 +55,18 @@ bash scripts/measure-size.sh --entry src/index.ts --reference 14200 --margin 5 -
 - [ ] CI step fails on exit code 1
 - [ ] Over-budget fixes use dynamic `import()`, not a bigger budget
 
+## Common mistakes
+
+- Comparing a minified bundle with an unminified one, or gzip levels that differ.
+- Counting lazy chunks in the first-load number, or hiding first-load code in a lazy chunk to pass.
+- Raising `budgets.json` to make CI green instead of finding what grew.
+- Measuring a pre-built dist on one side and a fresh bundle on the other.
+- Not saying whether CSS is included.
+
+## What to put in the PR
+
+The command, the reference (package and version or release tag), the bytes before and after, the budget, and the list of lazy chunks.
+
 ## Go deeper
 
 - [references/methodology.md](references/methodology.md): what to measure and how to keep it fair

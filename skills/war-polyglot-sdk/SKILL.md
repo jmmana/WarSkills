@@ -59,6 +59,15 @@ Get the exact forms with `bash scripts/name-map.sh validate_tax_id` (add `--json
 - [ ] Docs example in every language
 - [ ] One version across packages
 
+## Common mistakes
+
+- Adding behavior in one binding first and "porting later" without vectors, so the bindings drift.
+- Copying the vectors file into each language folder; keep one copy.
+- Different default values or rounding per language.
+- Matching error messages instead of error codes.
+- Releasing one binding alone with a bumped version.
+- Docs examples that differ between languages.
+
 ## Go deeper
 
 - [references/naming-map.md](references/naming-map.md)
