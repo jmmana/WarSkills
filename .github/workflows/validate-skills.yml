@@ -1,0 +1,53 @@
+name: validate-skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Syntax check (bash -n)
+        run: |
+          for f in scripts/*.sh skills/*/scripts/*.sh; do
+            [ -f "$f" ] && bash -n "$f"
+          done
+
+      - name: ShellCheck
+        run: shellcheck scripts/*.sh skills/*/scripts/*.sh
+
+      - name: Validate skills
+        run: scripts/validate-all.sh
+
+      - name: classify-task.sh smoke tests
+        run: |
+          c=skills/war-token-optimizer/scripts/classify-task.sh
+          check() {
+            out=$("$c" "$1" | awk '{print $1; exit}')
+            [ "$out" = "$2" ] || { echo "FAIL: '$1' -> $out (expected $2)"; exit 1; }
+          }
+          check "Fix the typo in README" haiku
+          check "Find where the session token is created" haiku
+          check "Add pagination to the users endpoint with tests" sonnet
+          check "Design the plugin architecture and compare the trade-offs" opus
+
+      - name: Install all skills
+        run: |
+          scripts/install-skill.sh --all --target "$RUNNER_TEMP/skills"
+          for d in skills/*/; do
+            test -f "$RUNNER_TEMP/skills/$(basename "$d")/SKILL.md"
+          done
+
+      - name: Package every skill
+        run: |
+          for d in skills/*/; do
+            scripts/package-skill.sh "$d" --out dist
+          done
+          ls dist
