@@ -8,10 +8,10 @@
 
 ```
 $ scripts/classify-task.sh "How does authentication work in this repo?"
-sonnet  reason: implementation work (default tier)
+haiku  reason: search, read, check or mechanical work
 ```
 
-The keyword hint finds no signal here and falls back to the default. Judgment overrides it: this is read-only exploration, which belongs to Haiku. This is why the script is a hint, not an authority.
+Read-only exploration belongs to Haiku. The script is only a hint; use your own judgment.
 
 ## Plan
 

@@ -47,7 +47,7 @@ fi
 lower=$(printf '%s' "$task" | tr '[:upper:]' '[:lower:]')
 
 opus_re='architecture|design (the|a|an) |trade-?offs?|plan the|migration strategy|root cause|failed twice|security review|threat model|final review'
-haiku_re='(^|[^a-z])(find|search|grep|list|locate|explore|summari[sz]e|read|count|check|lint|typo|rename|format|bump|move)([^a-z]|$)|where is|run (the |all |affected )?tests'
+haiku_re='(^|[^a-z])(find|search|grep|list|locate|explore|summari[sz]e|read|count|check|lint|typo|rename|format|bump|move|where|explain|understand|overview|map)([^a-z]|$)|how (does|do|is)|what does|where is|run (the |all |affected )?tests'
 
 if printf '%s' "$lower" | grep -Eq "$opus_re"; then
   model=opus; tier=3; reason="planning, review or hard trade-off (short, bounded step)"
