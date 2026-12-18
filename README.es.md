@@ -4,149 +4,90 @@
 
 # WarSkills
 
-**Agent Skills listas para instalar en Claude Code. Gasta menos tokens, mantén el contexto limpio.**
+**Agent Skills listas para instalar para desarrolladores: código más limpio, lanzamientos más seguros, menos costo en tokens.**
 
-WarSkills es una colección creciente de Agent Skills: carpetas pequeñas de instrucciones que Claude carga solo cuando son relevantes. La primera, `war-token-optimizer`, envía cada tarea al modelo más barato que la resuelve bien y mantiene las búsquedas largas fuera de tu contexto principal.
+WarSkills es una colección creciente de Agent Skills: carpetas pequeñas de instrucciones que Claude carga solo cuando son relevantes. Cada skill es corta, está probada y lista para instalar.
 
 [English](README.md) · **Español**
 
 [![validate-skills](https://github.com/jmmana/WarSkills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/jmmana/WarSkills/actions/workflows/validate-skills.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-![Skills: 1](https://img.shields.io/badge/skills-1-6d5ae6)
+![Skills: 11](https://img.shields.io/badge/skills-11-6d5ae6)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-compatible-orange)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-agentskills.io-green)](https://agentskills.io)
 
 </div>
 
-| Indicador | Valor |
+## Skills
+
+### Calidad de código
+
+| Skill | Qué hace |
 |---|---|
-| Skills disponibles | 1 |
-| Categorías | 1 (Costo y contexto) |
-| Validación automática | GitHub Actions en cada PR |
-| Instalación local | Un comando |
-| Licencia | Apache-2.0 |
+| [war-naming](skills/war-naming/) | Estándar estricto de nombres según el lenguaje para archivos, funciones, variables y booleanos, verificado solo en el código modificado. |
+| [war-file-splitter](skills/war-file-splitter/) | Divide archivos grandes por propósito en módulos pequeños manteniendo estable la API pública. |
+| [war-reuse-first](skills/war-reuse-first/) | Busca funciones existentes antes de escribir nuevas y genera un catálogo de funciones. |
+| [war-test-triage](skills/war-test-triage/) | Ejecuta solo las pruebas afectadas y resume los fallos en una causa y una corrección breves. |
 
-## El problema
+### Lanzamiento
 
-Cada token cuesta dinero y llena la ventana de contexto. Por defecto un subagente suele heredar el modelo de la sesión principal, que a menudo es el más caro, y una sola búsqueda en el repositorio puede volcar decenas de archivos en la conversación. Los costos y los límites de uso crecen, y el contexto se llena de ruido.
+| Skill | Qué hace |
+|---|---|
+| [war-public-ready](skills/war-public-ready/) | Revisa un repositorio en busca de secretos, datos personales, rutas locales y archivos faltantes antes de hacerlo público. |
+| [war-readme](skills/war-readme/) | Escribe y audita READMEs limpios con un par inglés/español sincronizado. |
+| [war-release](skills/war-release/) | Sube versiones en los manifiestos, escribe el changelog, etiqueta y publica desde CI. |
 
-## Cómo funciona
+### Arquitectura y rendimiento
 
-```mermaid
-flowchart LR
-    A[Petición del desarrollador] --> B[war-token-optimizer]
-    B --> C{¿Qué tipo de tarea?}
-    C -->|Buscar, leer, comprobar, edición mecánica| D[Haiku]
-    C -->|Implementar, corregir, refactorizar, probar| E[Sonnet]
-    C -->|Plan corto, revisión final, 2 intentos fallidos| F[Opus]
-    C -.->|Solo con aprobación explícita| X[Fable]
-    D & E & F --> G[Subagente aislado]
-    G --> H[Resumen compacto]
-    H --> I[Contexto principal limpio]
-```
+| Skill | Qué hace |
+|---|---|
+| [war-mcp-server](skills/war-mcp-server/) | Construye y revisa servidores MCP seguros: esquemas estrictos, límites, pruebas con Inspector y publicación en el registro. |
+| [war-polyglot-sdk](skills/war-polyglot-sdk/) | Mantiene un SDK consistente en Python, TypeScript, .NET y Dart con vectores de prueba compartidos. |
+| [war-size-budget](skills/war-size-budget/) | Mide el tamaño gzip de la primera carga y aplica un presupuesto de tamaño en CI. |
 
-## Catálogo de skills
+### Costo y contexto
 
-| Skill | Categoría | Qué hace | Estado | Docs |
-|---|---|---|---|---|
-| `war-token-optimizer` | Costo y contexto | Elige Haiku, Sonnet u Opus por tarea (Fable solo con aprobación explícita), delega búsquedas en subagentes aislados y mantiene limpio el contexto principal | v0.1.0 | [Skill](skills/war-token-optimizer/README.md) · [Enrutamiento](docs/model-routing.md) · [Catálogo](docs/skill-catalog.md) |
+| Skill | Qué hace |
+|---|---|
+| [war-token-optimizer](skills/war-token-optimizer/) | Enruta cada tarea al modelo más barato que la resuelve bien (Haiku, Sonnet u Opus; Fable solo con aprobación explícita) y mantiene limpio el contexto principal. |
 
-## Inicio rápido
+Catálogo completo con scripts y documentación: [docs/skill-catalog.md](docs/skill-catalog.md).
+
+## Instalación y primeros pasos
 
 ```bash
 git clone https://github.com/jmmana/WarSkills.git
 cd WarSkills
 
-scripts/install-skill.sh token-optimizer      # instalar una skill
-scripts/install-skill.sh --all                # instalar todas las skills
-scripts/install-skill.sh --all --project      # en ./.claude/skills del proyecto actual
+scripts/install-skill.sh war-naming                         # una skill
+scripts/install-skill.sh --all                              # todas las skills
+scripts/install-skill.sh --all --project                    # en ./.claude/skills
+scripts/install-skill.sh --all --target /path/to/skills     # otras herramientas Agent Skills
+scripts/package-skill.sh skills/war-naming                  # zip para claude.ai (dist/)
 ```
-
-- **Copia manual:** `cp -R skills/war-token-optimizer ~/.claude/skills/`
-- **Otras herramientas con Agent Skills:** `scripts/install-skill.sh --all --target /path/to/skills`
-- **claude.ai:** `scripts/package-skill.sh skills/war-token-optimizer` y sube `dist/war-token-optimizer.zip`.
 
 Más opciones en [docs/installation.md](docs/installation.md).
 
-## Usar war-token-optimizer
+## Crea las tuyas
 
-Prompt de ejemplo:
-
-> Añade paginación al endpoint /users con tests.
-
-Qué hace Claude: un subagente Haiku barato encuentra los archivos relevantes y devuelve un mapa corto, Sonnet implementa el cambio, y Haiku ejecuta los tests afectados y resume los fallos. Tu contexto principal solo ve los resúmenes. Opus se reserva para pasos cortos, como una pasada de planificación o una revisión final.
-
-El ayudante incluido es una pista, no una autoridad:
-
-```console
-$ skills/war-token-optimizer/scripts/classify-task.sh "Add pagination to the users endpoint with tests"
-sonnet  reason: implementation work (default tier)
-```
-
-## Diagramas
-
-Delegación:
-
-```mermaid
-sequenceDiagram
-    participant U as Tú
-    participant M as Hilo principal
-    participant H as Subagente Haiku
-    participant S as Subagente Sonnet
-    U->>M: Petición
-    M->>H: Encargo (model: haiku)
-    H-->>M: Informe compacto
-    M->>S: Encargo (model: sonnet)
-    S-->>M: Informe compacto
-    M-->>U: Resultado
-```
-
-Flujo de contribución:
-
-```mermaid
-flowchart LR
-    A[create-skill.sh] --> B[validate-skill.sh]
-    B --> C[package-skill.sh]
-    C --> D[install-skill.sh]
-```
-
-## Arquitectura del repositorio
-
-```text
-WarSkills/
-├── skills/war-token-optimizer/   SKILL.md, references/, examples/, scripts/
-├── templates/                    basic-skill, advanced-skill, plugin-skill
-├── scripts/                      crear, validar, validar todo, instalar, empaquetar
-├── docs/                         instalación, catálogo, enrutamiento, autoría, contribución
-├── .github/workflows/            validate-skills.yml
-└── README.md, README.es.md, LICENSE, NOTICE, CHANGELOG.md, ...
-```
-
-## Hoja de ruta
-
-- [x] v0.1.0 `war-token-optimizer`
-- [ ] Manifiesto de marketplace de plugins de Claude Code
-- [ ] Instalación mediante la CLI abierta `skills`
-- [ ] Benchmarks de tokens medidos
-- [ ] Más skills (ideas: revisión de PRs con presupuesto, notas de versión, triaje de tests)
-- [x] README en español
-
-## Seguridad
-
-Reporta vulnerabilidades en privado desde la pestaña Security ("Report a vulnerability"). Ver [SECURITY.md](SECURITY.md).
+Crea, valida y empaqueta una skill con los scripts incluidos: consulta [docs/creating-new-skills.md](docs/creating-new-skills.md). Estructura del repositorio: [docs/architecture.md](docs/architecture.md).
 
 ## Contribuir
 
-Lee [CONTRIBUTING.md](CONTRIBUTING.md) y [docs/contributing.md](docs/contributing.md). Skills nuevas: [docs/creating-new-skills.md](docs/creating-new-skills.md).
+Lee [CONTRIBUTING.md](CONTRIBUTING.md) y [docs/contributing.md](docs/contributing.md).
+
+## Seguridad
+
+Reporta vulnerabilidades de forma privada desde la pestaña Security ("Report a vulnerability"). Consulta [SECURITY.md](SECURITY.md).
 
 ## Licencia
 
-Apache-2.0. Ver [LICENSE](LICENSE) y [NOTICE](NOTICE).
-
-## Relacionado
-
-[Agent-Skill-Template](https://github.com/jmmana/Agent-Skill-Template): plantilla y guías para crear tus propias Agent Skills.
+Apache-2.0. Consulta [LICENSE](LICENSE) y [NOTICE](NOTICE).
 
 ## Créditos
 
 Creado por [Juan Manuel Castillo Pinto](https://github.com/jmmana).
+
+## Relacionado
+
+[Agent-Skill-Template](https://github.com/jmmana/Agent-Skill-Template): una plantilla y guías para crear tus propias Agent Skills.
